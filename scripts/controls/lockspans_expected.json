@@ -1,0 +1,5 @@
+{
+  "lockspans_zero.md": {"exit": 0, "strip_equals": "lockspans_zero_expected.md"},
+  "lockspans_unclosed.md": {"exit": 2},
+  "lockspans_nested.md": {"exit": 2}
+}

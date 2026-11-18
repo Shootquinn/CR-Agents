@@ -1,0 +1,13 @@
+{
+  "plain_zero.md": {"flags": {}},
+  "plain_p2.md": {"flags": {"FRONTED": 1}},
+  "plain_p3.md": {"flags": {"PASSIVE": 1}},
+  "plain_p5.md": {"flags": {"POINTER": 1}},
+  "plain_p6.md": {"flags": {"NEGATED": 1}},
+  "plain_p7.md": {"flags": {"RIDDLE": 1}},
+  "plain_p8.md": {"flags": {"CHAIN": 1}},
+  "plain_p10.md": {"flags": {"CLEFT": 1}},
+  "plain_p11.md": {"flags": {"THIS": 1}},
+  "plain_p11_that.md": {"flags": {"THIS": 1}},
+  "plain_locked.md": {"flags": {}, "locked": {"PASSIVE": 1}}
+}

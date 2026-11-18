@@ -116,7 +116,7 @@ Form is a resource for effect. Shape the piece so that a reader who is enjoying 
 
 Run this on every draft; prose is judged by ear before anything else. Read the piece out loud, in a normal speaking voice, and listen for:
 
-- **Stumbles and breathlessness.** A sentence you can't get through cleanly on one breath is one the reader can't parse cleanly. Break it or cut it.
+- **Stumbles and breathlessness.** A sentence you can't get through cleanly on one breath is one the reader can't parse cleanly. So is one that makes you hold a phrase for the verb or go back for the actor. Reorder it, break it, or cut it.
 - **Voice.** Does this sound like a person, or like it's coming out of a statue?
 - **Repeats.** Unconscious word repetition, especially at the starts and ends of consecutive sentences and at paragraph openings.
 - **Joints.** Anywhere you have to stop and re-orient, the reader will be lost. That is a missing bridge sentence.

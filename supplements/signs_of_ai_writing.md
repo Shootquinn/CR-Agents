@@ -141,6 +141,7 @@ Noticeable to careful readers; density is the signal.
 **6.1** (WP:AIVOCAB, WP:AIWORDS), the strongest statistical tell: additionally, align with, boasts, crucial, delve, emphasizing, enduring, enhance, fostering, garner, highlight, interplay, intricate, key, landscape, meticulous, pivotal, robust, showcase, tapestry, testament, underscore, valuable. Delve and tapestry are the most documented of these; the paper is titled "Why Does ChatGPT 'Delve' So Much?" One word is human-plausible; several together are not.
 **6.2** (WP:AINOCOPULA) "is" becomes "serves as"; "has" becomes "boasts." **6.3** (WP:RO3) three items, the third weaker filler. **Diagnostic question:** Is the third item as strong as the first two? If it's filler ("and more"), it's padding to three.
 **6.4** (WP:AIELEVAR) a new synonym each mention: "the rover," then "the robotic platform." Keep "Borebot" as "Borebot."
+**6.5** Yoda order: a late verb or a hidden actor makes the reader solve the sentence. Fixes: `supplements/writing-guides/structure.md`, "Information order inside a sentence". Tell list: the `scripts/check_plain_order.py` docstring.
 
 ---
 

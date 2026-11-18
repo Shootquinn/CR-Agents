@@ -88,7 +88,7 @@ Two positions carry the weight. The **topic**, at the start, is what readers tak
 
 Keep the verb immediately after the subject; every word wedged between them dulls the sentence.
 
-Long sentences are fine, delayed payloads are not. Open with a short main clause carrying the point, then hang the qualifications off it.
+Long sentences are fine, delayed payloads are not. Open with a short main clause carrying the point, then hang the qualifications off it. Repair a sentence the reader has to solve: find the main verb and its actor; put the actor first and the verb next; move a fronted condition to the end, or cut it; split two claims. The repair ends no longer than the original: cut a word for each word it adds. A terse sentence in this order stands, as does a short opening time or place. "What slows the press is the paper feed" → "The paper feed slows the press."
 
 ## Linking sentences
 
