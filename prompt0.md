@@ -65,6 +65,8 @@ Run these checks sequentially and report results as a table. Categorize each as 
 1. `python --version`: Python installed
 2. `method/operational_guide.md` found and readable
 3. `method/tdd_method.md` found and readable
+3a. `python scripts/check_plain_order.py --controls`: exits 0
+3b. `python scripts/lockspans.py --controls`: exits 0
 
 Search the current directory and one level down first; if not found, search up to two levels up. Store the discovered paths for the session.
 
