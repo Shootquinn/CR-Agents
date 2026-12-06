@@ -78,7 +78,7 @@ The same shape repeats at every scale: sections, subsections, and paragraphs eac
 
 Resolve a topic before opening the next. When an idea keeps resurfacing in scattered places, it has no arc. Consolidate it into one, or cut it.
 
-Paragraphs make their point first or last. Point-first paragraphs, with a topic sentence or short lead and then development, should dominate. Point-last belongs at openings, resolutions, transitions, and any paragraph long enough to need pulling together. Write point-first or point-last paragraphs, never point-nowhere ones.
+Every paragraph starts with its topic sentence, and every paragraph supports the thesis (method/tdd_method.md Prompt 2). Development follows the topic sentence. An opening, resolution, transition, or long paragraph may close on a sentence that pulls it together; its first sentence is still the topic sentence.
 
 ## Information order inside a sentence
 

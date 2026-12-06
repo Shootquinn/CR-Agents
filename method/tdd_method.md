@@ -56,14 +56,15 @@ For each test, specify:
 ### Prompt 2: Generate Outline
 
 ```
-Generate a paragraph-level outline which, if followed correctly, will 
-result in a document that passes all of the tests in the attached 
-TDD test suite.
+Create an outline which, if followed, would produce a document that 
+passes all of the tests in the attached TDD test suite. Each paragraph 
+should start with a topic sentence, which should support the main 
+thesis.
 
-Each paragraph in the outline should be represented by its topic 
-sentence: the claim that paragraph will make. It's often easier to 
-just write the sentence than to expend effort crafting a terse 
-bullet point that you'll later have to re-expand anyway.
+In the outline, include each topic sentence for each paragraph as the 
+bullet for the paragraph instead of inventing a more concise paragraph 
+title or name. It is often easier to just write the full sentence than 
+develop a laconic bullet point.
 
 What Is a Topic Sentence?
 "A topic sentence introduces the main idea of a paragraph and supports the main thesis of a paper or essay. The topic sentence is typically the first sentence of a paragraph, and it introduces the subject of a paragraph by laying out a controlling idea or particular point of view on the topic. The rest of the paragraph will include supporting sentences with examples and evidence to support the main point." (source: https://www.masterclass.com/articles/topic-sentence-guide)
@@ -74,8 +75,9 @@ What Is a Topic Sentence?
 ### Prompt 3: Write the Document
 
 ```
-Write the document using the attached outline. For each paragraph, 
-a topic sentence is provided. Develop it into a complete paragraph.
+Write the document using the attached outline. Each paragraph starts 
+with its topic sentence from the outline. Develop each into a complete 
+paragraph that supports the main thesis.
 
 [Attach: Outline from Prompt 2]
 [Attach: Any reference materials needed]
@@ -89,7 +91,7 @@ a topic sentence is provided. Develop it into a complete paragraph.
 
 2. **Organize by location, tag by severity.** When drafting Section 3, you need Section 3's tests, and you check to make sure they support the overall thesis.
 
-3. **Topic sentences, not headings.** "Introduction" tells you nothing. "This report demonstrates that X is feasible because Y" tells you exactly what to write.
+3. **Topic sentences, not headings.** "Introduction" tells you nothing. A topic sentence tells you exactly what to write. Some paragraphs make a claim ("Nuclear and conventional aircraft carriers achieve identical maximum speeds."); some introduce their subject ("The compressor installed in the lab is a Speedaire two-stage air compressor."). Every paragraph starts with one, and every one supports the thesis.
 
 4. **Trace everything.** Every test maps to content. Every claim maps to evidence. Orphans indicate gaps. Careful traceability can help detect hallucinations or temperature drifts.
 

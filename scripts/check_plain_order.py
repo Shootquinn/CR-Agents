@@ -17,10 +17,26 @@ Rule table (the tell list)
 | CLEFT | Sentence opens with What ... is/are/was/were | "What drives the error is the gain." |
 | CHAIN | Two or more of with, using, via in one sentence | "built with X, using Y" |
 | THIS | Sentence opens with This/These/That/Those + a word absent from the previous sentence | "This effect is known." |
+| LEFT | Sentence opens with a preposition, subordinator or -ing/-ed participle and its first comma comes 4 or more words in; or a stacked appositive (opener, comma, a determiner phrase, comma, a determiner subject) | "Of the 47 technologies on the roadmap, 17 are ready now." |
 
-Two departures from the source tell list: the left-branching tell (many words
-before the main verb) is not scripted, since it needs a parser; the
-with/using/via threshold is two, not three. THIS also fires on "Those".
+LEFT is the left-branching (Yoda order) tell: a fronted phrase of 4 or more
+words before the main subject. Its opener words are In, At, By, Across, Of, On,
+Over, Within, Between, After, Before, Among, Through, Beyond, During, From,
+Throughout, Without, Once, When, Where, Because, If, As, Since, Unlike,
+Despite, and a capitalized -ing or -ed word of 5 or more letters (a short list
+of nouns such as Nothing and Hundred excluded). A fronted time or place phrase
+of 3 words or fewer ("In 2030, the plant starts.") does not fire. The FRONTED
+openers are left to FRONTED, so one opener gives one hit. Bracket tags are
+removed first. No hit when the text before the first comma holds a colon or
+semicolon, when the word after the comma starts a new clause or phrase (and,
+but, so, which, with, from and the like: the comma then closed a main clause
+whose subject was the -ing/-ed noun phrase), or, for a non-subordinator opener,
+when the text before the comma holds a common finite verb (is, are, has, needs,
+sits ...). The rule counts words, not parses: a left branch with no comma does
+not fire ("At pilot scale the train draws 14 kW." is missed).
+
+One departure from the source tell list: the with/using/via threshold is two,
+not three. THIS also fires on "Those".
 
 Sentence splitting: a sentence ends at . ! or ? followed by space and a capital,
 digit, or opening quote. Fig., e.g., i.e., et al., and vs. do not end a
@@ -54,7 +70,7 @@ from lockspans import LockError, read_text, segments  # noqa: E402
 HERE = Path(__file__).resolve().parent
 CONTROLS = HERE / "controls"
 
-RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS"]
+RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "LEFT"]
 
 FRONTED_RE = re.compile(r"^(Under|Given|With|For|In the context of|While|Although)\b")
 PASSIVE_RE = re.compile(r"\b(is|are|was|were|be|been|being) \w+ed\b", re.I)
@@ -64,6 +80,23 @@ NEGATED_RE = re.compile(r"^(No\b.*?\b(is|are|was|were)\b|None of\b)")
 CLEFT_RE = re.compile(r"^What\b.*?\b(is|are|was|were)\b")
 CHAIN_RE = re.compile(r"\b(with|using|via)\b", re.I)
 THIS_RE = re.compile(r"^(This|These|That|Those)\s+([A-Za-z][\w-]*)")
+LEFT_OPENERS = {"In", "At", "By", "Across", "Of", "On", "Over", "Within", "Between", "After",
+                "Before", "Among", "Through", "Beyond", "During", "From", "Throughout", "Without",
+                "Once", "When", "Where", "Because", "If", "As", "Since", "Unlike", "Despite"}
+LEFT_NOT_PARTICIPLE = {"nothing", "something", "anything", "everything", "thing", "things",
+                       "string", "spring", "morning", "evening", "ceiling", "building",
+                       "hundred", "indeed", "united", "speed", "breed", "bleed"}
+LEFT_PART_RE = re.compile(r"^[A-Z][a-z]{2,}(ing|ed)$")
+DETERMINER_RE = re.compile(r"^(the|a|an|its|their|this|these|each|every|our)\b", re.I)
+LEFT_MIN = 4
+LEFT_SUBORDINATORS = {"Once", "When", "Where", "Because", "If", "As", "Since"}
+# A fronted phrase hands over to its subject; a comma followed by one of these
+# words closes a main clause instead, so the sentence was in plain order.
+LEFT_NOT_SUBJECT = {"and", "but", "or", "nor", "so", "yet", "which", "who", "whose", "whom",
+                    "where", "while", "with", "without", "from", "above", "below", "at", "in",
+                    "on", "by", "for", "to", "as", "than", "then", "including", "plus"}
+LEFT_VERB_RE = re.compile(r"\b(is|are|was|were|has|have|had|needs?|sits?|holds?|runs?|feeds?|"
+                          r"keeps?|draws?|makes?|leads?|serves?|covers?|shows?)\b", re.I)
 
 ABBREV = ("Fig.", "e.g.", "i.e.", "et al.", "vs.")
 BOUNDARY_RE = re.compile(r"[.!?][\"”’)\]]*\s+(?=[\"“‘(\[]?[A-Z0-9])")
@@ -132,7 +165,34 @@ def check_sentence(sentence, prev_words):
         hits.append(("CHAIN", ", ".join(w.lower() for w in chain)))
     if (m := THIS_RE.match(head)) and m.group(2).lower() not in prev_words:
         hits.append(("THIS", m.group(0)))
+    if hit := left_branch(head):
+        hits.append(("LEFT", hit))
     return hits
+
+
+def left_branch(head):
+    """Return the fronted phrase when head opens with a left branch, else None."""
+    words = head.split()
+    if not words:
+        return None
+    first = words[0].rstrip(",")
+    participle = LEFT_PART_RE.match(first) and first.lower() not in LEFT_NOT_PARTICIPLE
+    if first not in LEFT_OPENERS and not participle:
+        return None
+    head = re.sub(r"\[[^\[\]]*\]", "", head)
+    parts = head.split(",")
+    if len(parts) < 2 or re.search(r"[:;]", parts[0]):
+        return None
+    after = parts[1].split()
+    if after and after[0].lower() in LEFT_NOT_SUBJECT:
+        return None
+    if first not in LEFT_SUBORDINATORS and LEFT_VERB_RE.search(parts[0]):
+        return None
+    if len(parts[0].split()) >= LEFT_MIN:
+        return parts[0].strip()
+    if len(parts) >= 3 and DETERMINER_RE.match(parts[1].strip()) and DETERMINER_RE.match(parts[2].strip()):
+        return (parts[0] + "," + parts[1]).strip() + " (stacked)"
+    return None
 
 
 def check_text(text):

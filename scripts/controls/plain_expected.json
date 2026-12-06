@@ -9,5 +9,11 @@
   "plain_p10.md": {"flags": {"CLEFT": 1}},
   "plain_p11.md": {"flags": {"THIS": 1}},
   "plain_p11_that.md": {"flags": {"THIS": 1}},
-  "plain_locked.md": {"flags": {}, "locked": {"PASSIVE": 1}}
+  "plain_locked.md": {"flags": {}, "locked": {"PASSIVE": 1}},
+  "plain_left_zero.md": {"flags": {}},
+  "plain_left1.md": {"flags": {"LEFT": 1}},
+  "plain_left2.md": {"flags": {"LEFT": 1}},
+  "plain_left3.md": {"flags": {"LEFT": 1}},
+  "plain_left_stack.md": {"flags": {"LEFT": 1}},
+  "plain_left_paraphrase.md": {"flags": {}}
 }

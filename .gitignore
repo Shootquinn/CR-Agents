@@ -8,7 +8,9 @@ paper/
 scripts/*
 !scripts/check_plain_order.py
 !scripts/lockspans.py
+!scripts/check_outline_openers.py
 !scripts/controls/
 scripts/controls/*
 !scripts/controls/plain_*
 !scripts/controls/lockspans_*
+!scripts/controls/openers_*

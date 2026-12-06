@@ -26,9 +26,9 @@ At any point a reader should be able to tell which material is data, which is in
 
 ## Build each paragraph
 
-A paragraph makes one claim. Build it in three moves: topic sentence, problem, tentative solution.
+Every paragraph starts with its topic sentence from the outline, and every paragraph supports the thesis (method/tdd_method.md Prompt 2). Some topic sentences state a result; some introduce the subject. A paragraph that reports a result is built in three moves: topic sentence, problem, tentative solution.
 
-Topic sentence. State the claim the paragraph makes. A reader who stops here has the point.
+Topic sentence. Write it as the outline gives it. A reader who stops here knows what the paragraph is about.
 
 Problem. Name what stands in the way of the claim: the failure, the gap, the unmet requirement, the reading nothing yet explains. Give its size.
 
