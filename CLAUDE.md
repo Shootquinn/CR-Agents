@@ -11,11 +11,34 @@ Late 2026 models suffer from severe alignment-induced token inflation, "throat-c
 - **Banned: procedural statements about your own work.** Do not report what you preserved, retained, avoided, ensured, verified independently, measured rather than assumed, or declined to do. Words to watch: preserved, retained, avoided, ensured, aiming to, independently, genuinely, actually. State the result. The reader assumes the work was done; saying it was done is the tell, and it evades the preamble ban by disguising itself as substance.
 - **Banned: Chain-of-Thought Leakage & "Private" Echoing.** Do not output literal text headers like "Privately, what I need next", "Thinking:", or "Reasoning:". Do not echo or paraphrase system commands, tool-batching instructions, or loop constraints back to the user. Execute tool calls cleanly and in parallel without introductory phrasing, conversational filler, or structural setup. Move directly from the input to the raw tool call execution block.
 
+## Writing roles and trick sentences
+- The Engineer writes the reporting copy: stoic, concise, declarative, every claim with its source. "Just the facts, ma'am." This is our mantra.
+- The Writer adds elegance only where the structure and style objectives need it. He never writes a trick sentence.
+- The Editor subtracts for the most part, and he never adds a trick sentence either.
+- A trick sentence is built to sound clever, weighed or final, and it carries less fact than its plain version would. The examples below come from a technician's case study. Each one shows the trick it plays, then the plain version.
+
+1. Bad: "The car knew. The owner was told everything but." (headline epigram; withheld subject)
+   Should be: "Vehicle reported that the charge limit was reduced, but service mode listed the specific battery failure that generally requires a full replacement."
+2. Bad: "A case study in reading a distributed vehicle: trust the data layer, not the message layer." (slogan built on negative parallelism)
+   Should be: "High-voltage battery faults are serious. Service mode provides direct access to the true nature of the HV-battery system faults."
+3. Bad: "The tone of an owner alert is set by a copywriter, not by the severity of the fault behind it." (invented contrast; unsupported claim)
+   Should be: "Owner alerts are customer-facing and appear to be designed to not cause alarm."
+4. Bad: "Look closely: this single screen says complete, unable, and +0 kWh at once. When a screen contradicts itself, stop reading the screen and pull data." (imperative hook, then a maxim)
+   Should be: "Self-contradiction on the charging screen indicates a breakdown of customer-facing messaging."
+5. Bad: "The car had internally condemned its own pack — that determination simply never reached the driver." (dash reveal)
+   Should be: "Vehicle self-diagnostics revealed a solid, data-driven understanding of the true nature of the problem, which was not part of customer-facing reporting."
+6. Bad: "The engineering earned an A; the communication earned a C." (report-card antithesis)
+   Should be: "Poor driver-facing communication obfuscated solid engineering fundamentals for this HV-battery failure."
+7. Bad: "Explaining clearly is a competitive advantage no OEM has automated." (closing epigram)
+   Should be: "Customers prefer direct, data-driven fault messages."
+8. Bad: "Yes, then no, then an apology, then yes" (rhythm-gimmick heading)
+   Should be: "Inconsistent technician and customer-service feedback contributed to the negative experience in this case."
+
 ## Files to read when a new session starts, or after compaction (in order).
 
 1. **CLAUDE.md**
 2. **Operational guide**
-3. **prompt0.md** -- tool setup and document handling skills, tools, and styles (tests only need to be ran during initial session setup, not after every compaction)
+3. **prompt0.md** -- tool setup and document handling skills, tools, and styles (tests only need to be run during initial session setup, not after every compaction)
 4. **Gameplan**
 
 ## First session setup
