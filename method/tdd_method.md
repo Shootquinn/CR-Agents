@@ -21,7 +21,7 @@ I need to write a [DOCUMENT TYPE] about [TOPIC].
 Requirements:
 - [Audience]
 - [Purpose]
-- [Constraints: length, format, deadline]
+- [Constraints: format, deadline; length shapes the prompt and is never a test]
 - [Questions it must answer]
 - [Source materials]
 

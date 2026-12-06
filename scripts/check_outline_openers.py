@@ -24,11 +24,13 @@ Flags:
 | DIFFERS | A paragraph and an outline sentence sit in the same gap of the alignment, and the opener scores below the threshold |
 | EXTRA | A paragraph whose opener has no outline sentence |
 | MISSING | An outline sentence with no paragraph |
+| NOTSAME | With --identical: a paired opener that is not word for word its cleaned outline sentence |
 
 Usage:
     python -X utf8 scripts/check_outline_openers.py OUTLINE DOC [DOC ...] [--threshold 0.6]
         Prints file:line FLAG rows and a summary. Exit 0 pass, 1 flags,
         2 usage or a malformed LOCKED marker or a DOC with no outline part.
+        --identical also flags NOTSAME on each paired opener that differs from its outline sentence.
     python -X utf8 scripts/check_outline_openers.py --controls
         Runs scripts/controls/openers_* against openers_expected.json.
         Exit 0 if every control matches, 1 otherwise.
@@ -120,7 +122,7 @@ def outline_part(outline_text, doc_name):
     return None
 
 
-def align(outl, doc, threshold):
+def align(outl, doc, threshold, identical=False):
     """Return flag rows: (side, line, flag, score, outline_sentence, doc_sentence)."""
     n, m = len(outl), len(doc)
     sim = [[similarity(o[1], d[1]) for d in doc] for o in outl]
@@ -152,18 +154,20 @@ def align(outl, doc, threshold):
             else:
                 o = outl[go[k]]
                 rows.append(("outline", o[0], "MISSING", 0.0, o[1], ""))
+        if identical and ai < n and outl[ai][1] != doc[aj][1]:
+            rows.append(("doc", doc[aj][0], "NOTSAME", sim[ai][aj], outl[ai][1], doc[aj][1]))
         pi, pj = ai + 1, aj + 1
     return rows, len(pairs)
 
 
-def check(outline_path, outline_text, doc_path, threshold):
+def check(outline_path, outline_text, doc_path, threshold, identical=False):
     part = outline_part(outline_text, Path(doc_path).name)
     if part is None:
         raise KeyError(f"{doc_path}: no <!-- file: {Path(doc_path).name} --> part in {outline_path}")
     first, text = part
     outl = openers(text, first)
     doc = openers(read_text(doc_path))
-    rows, matched = align(outl, doc, threshold)
+    rows, matched = align(outl, doc, threshold, identical)
     return rows, matched, len(outl), len(doc)
 
 
@@ -176,8 +180,8 @@ def counts(rows):
 
 def fmt_row(outline_path, doc_path, r):
     where = f"{doc_path}:{r[1]}" if r[0] == "doc" else f"{outline_path}:{r[1]}"
-    if r[2] == "DIFFERS":
-        return f"{where} DIFFERS {r[3]:.2f} | outline: {r[4]} | doc: {r[5]}"
+    if r[2] in ("DIFFERS", "NOTSAME"):
+        return f"{where} {r[2]} {r[3]:.2f} | outline: {r[4]} | doc: {r[5]}"
     if r[2] == "EXTRA":
         return f"{where} EXTRA | doc: {r[5]}"
     return f"{where} MISSING | outline: {r[4]}"
@@ -188,7 +192,8 @@ def run_controls():
     rows = []
     for name, exp in expected.items():
         outline = CONTROLS / exp["outline"]
-        found, _, _, _ = check(outline, read_text(outline), CONTROLS / exp["doc"], exp.get("threshold", 0.6))
+        found, _, _, _ = check(outline, read_text(outline), CONTROLS / exp["doc"], exp.get("threshold", 0.6),
+                             exp.get("identical", False))
         obs = counts(found)
         want = exp.get("flags", {})
         f = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items())) or "0"
@@ -201,6 +206,7 @@ def main(argv=None):
     ap.add_argument("files", nargs="*", help="OUTLINE DOC [DOC ...]")
     ap.add_argument("--threshold", type=float, default=0.6)
     ap.add_argument("--controls", action="store_true")
+    ap.add_argument("--identical", action="store_true")
     try:
         a = ap.parse_args(argv)
     except SystemExit:
@@ -220,13 +226,13 @@ def main(argv=None):
         total = 0
         summary = []
         for doc in docs:
-            rows, matched, n_out, n_doc = check(outline_path, outline_text, doc, a.threshold)
+            rows, matched, n_out, n_doc = check(outline_path, outline_text, doc, a.threshold, a.identical)
             for r in rows:
                 print(fmt_row(outline_path, doc, r))
             c = counts(rows)
             total += len(rows)
             summary.append(f"{doc}: {len(rows)} flags (DIFFERS {c.get('DIFFERS', 0)}, EXTRA {c.get('EXTRA', 0)}, "
-                           f"MISSING {c.get('MISSING', 0)}); {matched} matched of {n_out} outline / {n_doc} paragraphs")
+                           f"MISSING {c.get('MISSING', 0)}, NOTSAME {c.get('NOTSAME', 0)}); {matched} matched of {n_out} outline / {n_doc} paragraphs")
         print("\nSummary (threshold %.2f):" % a.threshold)
         print("\n".join(summary))
         print(f"FLAG total: {total}")

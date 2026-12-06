@@ -15,5 +15,8 @@
   "plain_left2.md": {"flags": {"LEFT": 1}},
   "plain_left3.md": {"flags": {"LEFT": 1}},
   "plain_left_stack.md": {"flags": {"LEFT": 1}},
-  "plain_left_paraphrase.md": {"flags": {}}
+  "plain_left_paraphrase.md": {"flags": {}},
+  "plain_colon.md": {"flags": {"COLON": 1}},
+  "plain_colon_zero.md": {"flags": {}},
+  "plain_p3_seed.md": {"flags": {"PASSIVE": 1}}
 }

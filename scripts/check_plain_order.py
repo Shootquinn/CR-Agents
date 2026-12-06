@@ -10,13 +10,14 @@ Rule table (the tell list)
 | Rule | Fires on | Example that fires |
 |---|---|---|
 | FRONTED | Sentence opens with Under, Given, With, For, In the context of, While, or Although | "Under the stated limits, A sets B." |
-| PASSIVE | is/are/was/were/be/been/being + a word ending in -ed | "The limits are printed in the text." |
+| PASSIVE | is/are/was/were/be/been/being + a word ending in -ed (not seed, need, speed, feed) | "The limits are printed in the text." |
 | POINTER | amount of, level of, degree of, extent of | "a large amount of drift" |
 | RIDDLE | only with, only if, only when | "It counts only with a date stated." |
 | NEGATED | Sentence opens with No ... is/are/was/were, or with None of | "No row is a measured row." |
 | CLEFT | Sentence opens with What ... is/are/was/were | "What drives the error is the gain." |
 | CHAIN | Two or more of with, using, via in one sentence | "built with X, using Y" |
 | THIS | Sentence opens with This/These/That/Those + a word absent from the previous sentence | "This effect is known." |
+| COLON | 3 or more clauses holding a verb-list word after the first colon | "The plan has three parts: the drill digs the ice, the oven feeds the plant, and the tank holds the water." |
 | LEFT | Sentence opens with a preposition, subordinator or -ing/-ed participle and its first comma comes 4 or more words in; or a stacked appositive (opener, comma, a determiner phrase, comma, a determiner subject) | "Of the 47 technologies on the roadmap, 17 are ready now." |
 
 LEFT is the left-branching (Yoda order) tell: a fronted phrase of 4 or more
@@ -70,15 +71,25 @@ from lockspans import LockError, read_text, segments  # noqa: E402
 HERE = Path(__file__).resolve().parent
 CONTROLS = HERE / "controls"
 
-RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "LEFT"]
+RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "COLON", "LEFT"]
 
 FRONTED_RE = re.compile(r"^(Under|Given|With|For|In the context of|While|Although)\b")
-PASSIVE_RE = re.compile(r"\b(is|are|was|were|be|been|being) \w+ed\b", re.I)
+PASSIVE_RE = re.compile(r"\b(is|are|was|were|be|been|being) (?!(?:seed|need|speed|feed)\b)\w+ed\b", re.I)
 POINTER_RE = re.compile(r"\b(amount|level|degree|extent) of\b", re.I)
 RIDDLE_RE = re.compile(r"\bonly (with|if|when)\b", re.I)
 NEGATED_RE = re.compile(r"^(No\b.*?\b(is|are|was|were)\b|None of\b)")
 CLEFT_RE = re.compile(r"^What\b.*?\b(is|are|was|were)\b")
 CHAIN_RE = re.compile(r"\b(with|using|via)\b", re.I)
+# COLON: a clause start after the first colon, then a verb-list word before the next comma or semicolon.
+COLON_VERBS = (r"is|are|was|were|has|have|had|holds?|needs?|sits?|runs?|draws?|carr(?:y|ies)|keeps?|makes?|"
+               r"leads?|serves?|covers?|shows?|gives?|puts?|sets?|names?|stands?|stays?|fits?|reaches?|"
+               r"returns?|pairs?|merges?|places?|applies|ran|drew|wrote|built|ranked|moved|assessed|"
+               r"contributes?|grows?|changes?|asks?|backed|follow|means|matches|enters?|enter|align|spans?|"
+               r"rests?|operated|turns?|adds?|drives?|measures?|yields?|splits?|digs?|prepares?|disposes?|"
+               r"sizes?|carries|opens?|takes?|counts?|harvests?|links?|joins?|feeds?|scores?|meets?|"
+               r"supplies|supply|ties?|lists?|prints?|states?|reports?")
+COLON_RE = re.compile(rf"(?:^|, |; |, and |, so )[^,;]*?\b(?:{COLON_VERBS})\b")
+COLON_MIN = 3
 THIS_RE = re.compile(r"^(This|These|That|Those)\s+([A-Za-z][\w-]*)")
 LEFT_OPENERS = {"In", "At", "By", "Across", "Of", "On", "Over", "Within", "Between", "After",
                 "Before", "Among", "Through", "Beyond", "During", "From", "Throughout", "Without",
@@ -165,6 +176,10 @@ def check_sentence(sentence, prev_words):
         hits.append(("CHAIN", ", ".join(w.lower() for w in chain)))
     if (m := THIS_RE.match(head)) and m.group(2).lower() not in prev_words:
         hits.append(("THIS", m.group(0)))
+    if ": " in s:
+        n = len(COLON_RE.findall(re.sub(r"\*\*|__", "", s).split(": ", 1)[1]))
+        if n >= COLON_MIN:
+            hits.append(("COLON", f"{n} clauses after colon"))
     if hit := left_branch(head):
         hits.append(("LEFT", hit))
     return hits

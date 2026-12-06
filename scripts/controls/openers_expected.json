@@ -3,5 +3,8 @@
   "known_bad_epigram": {"outline": "openers_outline.md", "doc": "openers_bad.md", "flags": {"DIFFERS": 1}},
   "paraphrase_typo_and_word": {"outline": "openers_outline.md", "doc": "openers_paraphrase.md", "flags": {}},
   "known_bad_extra": {"outline": "openers_outline.md", "doc": "openers_extra.md", "flags": {"EXTRA": 1}},
-  "known_bad_missing": {"outline": "openers_outline.md", "doc": "openers_missing.md", "flags": {"MISSING": 1}}
+  "known_bad_missing": {"outline": "openers_outline.md", "doc": "openers_missing.md", "flags": {"MISSING": 1}},
+  "identical_zero": {"outline": "openers_outline.md", "doc": "openers_zero.md", "identical": true, "flags": {}},
+  "identical_bad_doc_word": {"outline": "openers_outline.md", "doc": "openers_ident_docword.md", "identical": true, "flags": {"NOTSAME": 1}},
+  "identical_bad_outline_word": {"outline": "openers_ident_outword.md", "doc": "openers_zero.md", "identical": true, "flags": {"NOTSAME": 1}}
 }
