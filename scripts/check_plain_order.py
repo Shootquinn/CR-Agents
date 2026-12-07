@@ -20,6 +20,7 @@ Rule table (the tell list)
 | COLON | 1 or more clauses holding a verb-list word after the first colon | "The plant has one limit: the oven needs 14 kW." |
 | SEMI | A semicolon followed by a clause (a verb-list word before the next comma) | "The drill digs the ice; the oven feeds the plant." |
 | LEFT | Sentence opens with a preposition, subordinator or -ing/-ed participle and its first comma comes 4 or more words in; or a stacked appositive (opener, comma, a determiner phrase, comma, a determiner subject) | "Of the 47 technologies on the roadmap, 17 are ready now." |
+| PERSON | An inanimate study object (gate, G1-G4, table, figure, technology, card, lane, study, report, roadmap, strategy, choice, contribution, scenario, era, section, appendix, chain, link, area) as the subject of an agent verb (wait on/for, decide, want, know, tell, aim, prepare, hold ... back, need to, expect, hope, believe, prefer, refuse, sees); any non-person subject that waits on or for a gate; a table header cell that opens with an agent verb | "Each of the four gates holds a set of technologies back." |
 
 LEFT is the left-branching (Yoda order) tell: a fronted phrase of 4 or more
 words before the main subject. Its opener words are In, At, By, Across, Of, On,
@@ -46,6 +47,21 @@ these non-agent words name no actor, so the hit stands: hand, weight, mass,
 volume, area, default, design, far, then, now, way, contrast, comparison,
 means. Known miss: irregular participles without -ed (built, run, held, made)
 never fire, agented or not; the rule counts words, not parses.
+
+PERSON (rule R57, no personification) finds the subject of each agent verb by
+words: the text before the verb, less parentheses, bracket tags and quoted text,
+is cut at the last comma, semicolon, colon, table cell bar or subordinator (an insertion set off
+by commas just before the verb is dropped first); a relative "that/which/who"
+just before the verb points to the noun before it; "Each of", "One of" and the
+like are skipped; the phrase is cut at its first preposition or "that", and its
+last word is the head. A phrase holding a finite verb gives no head. A label
+(6.4, G1) hands over to the word before it; G1-G4 alone count as a gate. "Need
+to be" does not fire. Agent verbs after a determiner ("the wait", "a decided")
+are nouns or adjectives and do not fire. A wait on or for a gate fires on any
+subject but a person or group (team, participant, crew, agency, CSA ...).
+Quoted text is skipped: a quote is the speaker's words. Opens, lists, gives,
+shows and sets never fire. Known misses: a pronoun subject ("which it holds
+back"), a subject the cut does not reach, and verbs absent from the list.
 
 COLON and SEMI share one verb test: a verb-list word counts only when it is
 not directly followed by a comma, semicolon, period or the end of the text and
@@ -90,7 +106,7 @@ from lockspans import LockError, read_text, segments  # noqa: E402
 HERE = Path(__file__).resolve().parent
 CONTROLS = HERE / "controls"
 
-RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "COLON", "SEMI", "LEFT"]
+RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "COLON", "SEMI", "LEFT", "PERSON"]
 
 FRONTED_RE = re.compile(r"^(Under|Given|With|For|In the context of|While|Although)\b")
 PASSIVE_RE = re.compile(r"\b(is|are|was|were|be|been|being) (?!(?:seed|need|speed|feed)\b)\w+ed\b", re.I)
@@ -123,6 +139,37 @@ COLON_MIN = 1
 # SEMI: a segment after "; " that holds a verb-list word before its first comma.
 SEMI_RE = re.compile(rf"^[^,;]*?{VERB}")
 THIS_RE = re.compile(r"^(This|These|That|Those)\s+([A-Za-z][\w-]*)")
+# PERSON: an inanimate study object as the subject of an agent verb (R57).
+PERSON_NOUNS = {"gate", "gates", "table", "tables", "figure", "figures", "technology", "technologies",
+                "card", "cards", "lane", "lanes", "study", "studies", "report", "reports", "roadmap",
+                "roadmaps", "strategy", "strategies", "choice", "choices", "contribution",
+                "contributions", "scenario", "scenarios", "era", "eras", "section", "sections",
+                "appendix", "appendices", "chain", "chains", "link", "links", "area", "areas"}
+# "that" stays out of the determiner guard here: "the gate that decides" is a relative clause.
+PERSON_NOT_AFTER_DET = "".join(rf"(?<!\b{w} )(?<!\b{w.capitalize()} )" for w in DETERMINERS if w != "that")
+PERSON_VERB_RE = re.compile(
+    rf"{PERSON_NOT_AFTER_DET}\b(?:(?:waits?|waited) (?:on|for)|decides?|decided|wants?|wanted|knows?|knew|"
+    r"tells?|told|aims?|aimed|prepares?|holds?(?: [\w'-]+){0,5}? back|needs? to(?! be\b)|"
+    r"expects?|expected|hopes?|believes?|prefers?|refuses?|sees)\b", re.I)
+# A wait on a gate personifies any subject but a person or group.
+PERSON_WAIT_GATE_RE = re.compile(rf"{PERSON_NOT_AFTER_DET}\b(?:waits?|waited) (?:on|for) (?:the )?(?:gates?\b|G[1-4]\b)",
+                                 re.I)
+PERSON_ACTORS = {"team", "teams", "participant", "participants", "owner", "owners", "people", "crew",
+                 "crews", "we", "they", "i", "he", "she", "you", "engineer", "engineers", "reviewer",
+                 "reviewers", "group", "groups", "agency", "agencies", "partner", "partners", "industry",
+                 "operator", "operators", "csa", "nasa", "esa", "jaxa", "canada", "who"}
+# Table header cell that opens with an agent verb ("| Waits on |").
+PERSON_CELL_RE = re.compile(r"(?<=\|)\s*((?:waits?|waited) (?:on|for)|decides|wants|knows|tells)\s*(?=\|)", re.I)
+PERSON_CLAUSE_RE = re.compile(r"[;:,|]|\b(?:because|if|when|while|whereas|until|unless|since|whether|"
+                              r"where|that|who|whom|(?<!\bof )which)\b", re.I)
+PERSON_STOP = {"of", "that", "which", "who", "in", "on", "for", "from", "with", "at", "to", "by",
+               "under", "across", "over", "within", "between", "after", "before", "among", "through",
+               "during", "about", "into", "per", "and", "or"}
+PERSON_QUANT = {"each", "one", "all", "none", "any", "both", "some", "most", "several", "many", "few",
+                "two", "three", "four", "five", "every"}
+PERSON_FINITE = re.compile(rf"^(?:{COLON_VERBS}|uses?|used|does|did|do|can|will|may|must|should|would|could)$",
+                           re.I)
+PERSON_LABEL_RE = re.compile(r"^(?:\d[\w.]*|[A-Z]\.\d+[\w.]*|[A-Z]{1,3}-?\d+[\w.]*)$")
 LEFT_OPENERS = {"In", "At", "By", "Across", "Of", "On", "Over", "Within", "Between", "After",
                 "Before", "Among", "Through", "Beyond", "During", "From", "Throughout", "Without",
                 "Once", "When", "Where", "Because", "If", "As", "Since", "Unlike", "Despite"}
@@ -222,12 +269,59 @@ def check_sentence(sentence, prev_words):
         hits.append(("SEMI", "clause after semicolon"))
     if hit := left_branch(head):
         hits.append(("LEFT", hit))
+    for hit in person_hits(s):
+        hits.append(("PERSON", hit))
     return hits
 
 
 def agent_word(word):
     """True when the word after "by" names an actor (not a number or a BY_NON_AGENT word)."""
     return not (word[0].isdigit() or word.lower() in BY_NON_AGENT)
+
+
+def person_subject(before):
+    """Return the head word of the subject that the text before an agent verb ends with, else None."""
+    before = before.rstrip()
+    if before.endswith(","):
+        before = before[:-1].rsplit(",", 1)[0] if "," in before[:-1] else ""
+    words = WORD_RE.findall(before)
+    if words and words[-1].lower() in ("that", "which", "who"):
+        words = words[:-1]
+    else:
+        parts = PERSON_CLAUSE_RE.split(before)
+        words = WORD_RE.findall(parts[-1]) if parts else []
+        if len(words) > 2 and words[0].lower() in PERSON_QUANT and words[1].lower() == "of":
+            words = words[2:]
+        if words and words[0].lower() in PERSON_STOP:
+            return None
+        for i, w in enumerate(words):
+            if w.lower() in PERSON_STOP:
+                words = words[:i]
+                break
+        if any(PERSON_FINITE.match(w) for w in words[1:]):
+            return None
+    if not words:
+        return None
+    head = words[-1]
+    if PERSON_LABEL_RE.match(head):
+        if re.match(r"^G[1-4]$", head):
+            return "gate"
+        head = words[-2] if len(words) > 1 else head
+    return head.lower()
+
+
+def person_hits(s):
+    """Return PERSON matches: an agent verb whose subject is an inanimate study object (R57)."""
+    s = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", "", s)
+    s = re.sub(r"\"[^\"]*\"|“[^”]*”", "\"\"", s)
+    s = re.sub(r"\s+", " ", re.sub(r"\*\*|__", "", s))
+    hits = [f"| {m.group(1)} |" for m in PERSON_CELL_RE.finditer(s)]
+    for m in PERSON_VERB_RE.finditer(s):
+        head = person_subject(s[:m.start()])
+        wait_gate = PERSON_WAIT_GATE_RE.match(s, m.start())
+        if head in PERSON_NOUNS or (wait_gate and head not in PERSON_ACTORS):
+            hits.append(f"{head} ... {m.group(0)}")
+    return hits
 
 
 def left_branch(head):

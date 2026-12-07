@@ -34,5 +34,7 @@
   "plain_passive_v1.md": {"flags": {"PASSIVE": 1}},
   "plain_passive_by_nonagent.md": {"flags": {"PASSIVE": 4}},
   "plain_passive_paraphrase.md": {"flags": {}},
-  "plain_passive_twoclause.md": {"flags": {"PASSIVE": 1}}
+  "plain_passive_twoclause.md": {"flags": {"PASSIVE": 1}},
+  "plain_person.md": {"flags": {"PERSON": 11}},
+  "plain_person_zero.md": {"flags": {"PASSIVE": 2}}
 }
