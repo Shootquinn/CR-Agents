@@ -6,5 +6,9 @@
   "known_bad_missing": {"outline": "openers_outline.md", "doc": "openers_missing.md", "flags": {"MISSING": 1}},
   "identical_zero": {"outline": "openers_outline.md", "doc": "openers_zero.md", "identical": true, "flags": {}},
   "identical_bad_doc_word": {"outline": "openers_outline.md", "doc": "openers_ident_docword.md", "identical": true, "flags": {"NOTSAME": 1}},
-  "identical_bad_outline_word": {"outline": "openers_ident_outword.md", "doc": "openers_zero.md", "identical": true, "flags": {"NOTSAME": 1}}
+  "identical_bad_outline_word": {"outline": "openers_ident_outword.md", "doc": "openers_zero.md", "identical": true, "flags": {"NOTSAME": 1}},
+  "punct_colon_noun_list": {"outline": "openers_punct_colon.md", "doc": "openers_punct_colon.md", "flags": {"PUNCT": 1}},
+  "punct_semicolon": {"outline": "openers_punct_semi.md", "doc": "openers_punct_semi.md", "flags": {"PUNCT": 1}},
+  "punct_v1_1_0_02": {"outline": "openers_punct_v1.md", "doc": "openers_punct_v1.md", "flags": {"PUNCT": 1}},
+  "punct_zero_tags_and_body": {"outline": "openers_punct_zero.md", "doc": "openers_punct_zero.md", "flags": {}}
 }

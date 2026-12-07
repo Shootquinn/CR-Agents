@@ -36,6 +36,8 @@ Tentative solution. State the candidate answer, or the candidates ranked by the 
 
 A paragraph with two problems or topic sentences is two paragraphs.
 
+One claim per sentence. A topic sentence carries no colon or semicolon. Elsewhere a colon introduces only a list of nouns, and no semicolon joins clauses.
+
 ## Avoid Improper Verb Usage
 
 **Don't use Fuzzy verbs** report that something happened without saying what: *evaluated*, *facilitated*, *mediated*, *is controlled by*. They cost the reader the mechanism. In a hypothesis they are fatal (a fuzzy hypothesis cannot be falsified, so it is not worth testing).

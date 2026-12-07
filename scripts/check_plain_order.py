@@ -17,7 +17,8 @@ Rule table (the tell list)
 | CLEFT | Sentence opens with What ... is/are/was/were | "What drives the error is the gain." |
 | CHAIN | Two or more of with, using, via in one sentence | "built with X, using Y" |
 | THIS | Sentence opens with This/These/That/Those + a word absent from the previous sentence | "This effect is known." |
-| COLON | 3 or more clauses holding a verb-list word after the first colon | "The plan has three parts: the drill digs the ice, the oven feeds the plant, and the tank holds the water." |
+| COLON | 1 or more clauses holding a verb-list word after the first colon | "The plant has one limit: the oven needs 14 kW." |
+| SEMI | A semicolon followed by a clause (a verb-list word before the next comma) | "The drill digs the ice; the oven feeds the plant." |
 | LEFT | Sentence opens with a preposition, subordinator or -ing/-ed participle and its first comma comes 4 or more words in; or a stacked appositive (opener, comma, a determiner phrase, comma, a determiner subject) | "Of the 47 technologies on the roadmap, 17 are ready now." |
 
 LEFT is the left-branching (Yoda order) tell: a fronted phrase of 4 or more
@@ -35,6 +36,14 @@ whose subject was the -ing/-ed noun phrase), or, for a non-subordinator opener,
 when the text before the comma holds a common finite verb (is, are, has, needs,
 sits ...). The rule counts words, not parses: a left branch with no comma does
 not fire ("At pilot scale the train draws 14 kW." is missed).
+
+COLON and SEMI share one verb test: a verb-list word counts only when it is
+not directly followed by a comma, semicolon, period or the end of the text and
+not directly preceded by a determiner or possessive (a, an, the, its, their,
+his, her, our, each, every, this, that, these, those, any, no), so a noun list
+("three inputs: power draw, ice grade and water.", "... and its feed line.")
+does not fire.
+Verbs absent from the list (heats, rotates) are missed.
 
 One departure from the source tell list: the with/using/via threshold is two,
 not three. THIS also fires on "Those".
@@ -71,7 +80,7 @@ from lockspans import LockError, read_text, segments  # noqa: E402
 HERE = Path(__file__).resolve().parent
 CONTROLS = HERE / "controls"
 
-RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "COLON", "LEFT"]
+RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN", "THIS", "COLON", "SEMI", "LEFT"]
 
 FRONTED_RE = re.compile(r"^(Under|Given|With|For|In the context of|While|Although)\b")
 PASSIVE_RE = re.compile(r"\b(is|are|was|were|be|been|being) (?!(?:seed|need|speed|feed)\b)\w+ed\b", re.I)
@@ -88,8 +97,16 @@ COLON_VERBS = (r"is|are|was|were|has|have|had|holds?|needs?|sits?|runs?|draws?|c
                r"rests?|operated|turns?|adds?|drives?|measures?|yields?|splits?|digs?|prepares?|disposes?|"
                r"sizes?|carries|opens?|takes?|counts?|harvests?|links?|joins?|feeds?|scores?|meets?|"
                r"supplies|supply|ties?|lists?|prints?|states?|reports?")
-COLON_RE = re.compile(rf"(?:^|, |; |, and |, so )[^,;]*?\b(?:{COLON_VERBS})\b")
-COLON_MIN = 3
+# A verb-list word directly followed by , ; . or the end of the text is a noun ("power draw, ice grade"),
+# and so is one directly preceded by a determiner or possessive ("its feed line").
+DETERMINERS = ("a", "an", "the", "its", "their", "his", "her", "our", "each", "every",
+               "this", "that", "these", "those", "any", "no")
+NOT_AFTER_DET = "".join(rf"(?<!\b{w} )(?<!\b{w.capitalize()} )" for w in DETERMINERS)
+VERB = rf"{NOT_AFTER_DET}\b(?:{COLON_VERBS})\b(?![,;.]|$)"
+COLON_RE = re.compile(rf"(?:^|, |; |, and |, so )[^,;]*?{VERB}")
+COLON_MIN = 1
+# SEMI: a segment after "; " that holds a verb-list word before its first comma.
+SEMI_RE = re.compile(rf"^[^,;]*?{VERB}")
 THIS_RE = re.compile(r"^(This|These|That|Those)\s+([A-Za-z][\w-]*)")
 LEFT_OPENERS = {"In", "At", "By", "Across", "Of", "On", "Over", "Within", "Between", "After",
                 "Before", "Among", "Through", "Beyond", "During", "From", "Throughout", "Without",
@@ -180,6 +197,8 @@ def check_sentence(sentence, prev_words):
         n = len(COLON_RE.findall(re.sub(r"\*\*|__", "", s).split(": ", 1)[1]))
         if n >= COLON_MIN:
             hits.append(("COLON", f"{n} clauses after colon"))
+    if "; " in s and any(SEMI_RE.search(seg) for seg in re.sub(r"\*\*|__", "", s).split("; ")[1:]):
+        hits.append(("SEMI", "clause after semicolon"))
     if hit := left_branch(head):
         hits.append(("LEFT", hit))
     return hits

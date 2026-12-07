@@ -25,6 +25,7 @@ Flags:
 | EXTRA | A paragraph whose opener has no outline sentence |
 | MISSING | An outline sentence with no paragraph |
 | NOTSAME | With --identical: a paired opener that is not word for word its cleaned outline sentence |
+| PUNCT | An outline topic sentence (bracket tags and trace comments stripped) holding a colon or semicolon; outline side only |
 
 Usage:
     python -X utf8 scripts/check_outline_openers.py OUTLINE DOC [DOC ...] [--threshold 0.6]
@@ -168,6 +169,7 @@ def check(outline_path, outline_text, doc_path, threshold, identical=False):
     outl = openers(text, first)
     doc = openers(read_text(doc_path))
     rows, matched = align(outl, doc, threshold, identical)
+    rows += [("outline", o[0], "PUNCT", 0.0, o[1], "") for o in outl if re.search(r"[:;]", o[1])]
     return rows, matched, len(outl), len(doc)
 
 
@@ -184,7 +186,7 @@ def fmt_row(outline_path, doc_path, r):
         return f"{where} {r[2]} {r[3]:.2f} | outline: {r[4]} | doc: {r[5]}"
     if r[2] == "EXTRA":
         return f"{where} EXTRA | doc: {r[5]}"
-    return f"{where} MISSING | outline: {r[4]}"
+    return f"{where} {r[2]} | outline: {r[4]}"
 
 
 def run_controls():
@@ -232,7 +234,8 @@ def main(argv=None):
             c = counts(rows)
             total += len(rows)
             summary.append(f"{doc}: {len(rows)} flags (DIFFERS {c.get('DIFFERS', 0)}, EXTRA {c.get('EXTRA', 0)}, "
-                           f"MISSING {c.get('MISSING', 0)}, NOTSAME {c.get('NOTSAME', 0)}); {matched} matched of {n_out} outline / {n_doc} paragraphs")
+                           f"MISSING {c.get('MISSING', 0)}, NOTSAME {c.get('NOTSAME', 0)}, "
+                           f"PUNCT {c.get('PUNCT', 0)}); {matched} matched of {n_out} outline / {n_doc} paragraphs")
         print("\nSummary (threshold %.2f):" % a.threshold)
         print("\n".join(summary))
         print(f"FLAG total: {total}")
