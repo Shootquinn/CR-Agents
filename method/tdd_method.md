@@ -43,7 +43,7 @@ SECTION-LEVEL TESTS
 - These are validated while drafting each section
 
 REQUIRED:
-- Thesis statement in the test plan. This can be provided by the user or synthesized by you from a preponderance of the requirements. 
+- Thesis statement in the test plan. This can be provided by the user or synthesized by you from a preponderance of the requirements. Its factual claims carry in-text citations to their sources. 
 - A test for every prose deliverable that a plain-order report exists for its final text and that the last writing persona fixed every FLAG row or wrote a kept-with-reason note. A FLAG is a candidate and does not FAIL the test. The test checks disposition, so a count above zero passes.
 
 For each test, specify:
