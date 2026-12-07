@@ -9,7 +9,7 @@
   "plain_p10.md": {"flags": {"CLEFT": 1}},
   "plain_p11.md": {"flags": {"THIS": 1}},
   "plain_p11_that.md": {"flags": {"THIS": 1}},
-  "plain_locked.md": {"flags": {}, "locked": {"PASSIVE": 1}},
+  "plain_locked.md": {"flags": {}},
   "plain_left_zero.md": {"flags": {"COLON": 1}},
   "plain_left1.md": {"flags": {"LEFT": 1}},
   "plain_left2.md": {"flags": {"LEFT": 1}},
@@ -23,11 +23,16 @@
   "plain_colon1.md": {"flags": {"COLON": 1}},
   "plain_colon_tail.md": {"flags": {"COLON": 1}},
   "plain_colon_v1.md": {"flags": {"COLON": 1}},
-  "plain_tail_nocolon.md": {"flags": {"PASSIVE": 1}},
+  "plain_tail_nocolon.md": {"flags": {}},
   "plain_semi.md": {"flags": {"SEMI": 1}},
   "plain_semi_tail.md": {"flags": {"SEMI": 1}},
   "plain_semi_paraphrase.md": {"flags": {}},
   "plain_colon_nounverb_zero.md": {"flags": {}},
   "plain_semi_nounverb_zero.md": {"flags": {}},
-  "plain_colon_det_zero.md": {"flags": {}}
+  "plain_colon_det_zero.md": {"flags": {}},
+  "plain_locked_agentless.md": {"flags": {}, "locked": {"PASSIVE": 1}},
+  "plain_passive_v1.md": {"flags": {"PASSIVE": 1}},
+  "plain_passive_by_nonagent.md": {"flags": {"PASSIVE": 4}},
+  "plain_passive_paraphrase.md": {"flags": {}},
+  "plain_passive_twoclause.md": {"flags": {"PASSIVE": 1}}
 }

@@ -20,6 +20,8 @@ Present the measurement, then the inference. A claim placed ahead of its evidenc
 
 An engineer up past midnight does not write extra shit. Initial reporting copy should be straight and do the point, like Joe Friday from Dragnet: "Just the facts, ma'am."
 
+Write it the way you would tell another engineer at the end of a long shift: name the thing first, then say what it does or what causes it. "Tail strikes on takeoff are caused by an improper flap setting, improper takeoff thrust or early rotation." Never reorder a sentence to clear a checker flag. If the plain sentence trips one, say so in the check report and keep it.
+
 ## Data, Inference, and Interpretation
 
 At any point a reader should be able to tell which material is data, which is inference, and which is interpretation.
@@ -44,4 +46,4 @@ One claim per sentence. A topic sentence carries no colon or semicolon. Elsewher
 
 **Don't use Nominalizations** turn the action into a noun and leave a weak verb carrying the sentence: *conducted an investigation* for *investigated*. They add length and no information. Keep one only where the name genuinely is the concept.
 
-**Do use active voice.**
+**Do use active voice.** Subject, verb, object. It names who acts. Use the passive when its subject is the paragraph's topic and a by-phrase names the actor, or when the actor is unknown or does not matter, as in a procedure step ("Samples were held at 37 °C for 24 h"). Otherwise name the actor.

@@ -10,7 +10,7 @@ Rule table (the tell list)
 | Rule | Fires on | Example that fires |
 |---|---|---|
 | FRONTED | Sentence opens with Under, Given, With, For, In the context of, While, or Although | "Under the stated limits, A sets B." |
-| PASSIVE | is/are/was/were/be/been/being + a word ending in -ed (not seed, need, speed, feed) | "The limits are printed in the text." |
+| PASSIVE | is/are/was/were/be/been/being + a word ending in -ed (not seed, need, speed, feed) with no by-phrase agent in the same clause | "The limits are printed in the text." |
 | POINTER | amount of, level of, degree of, extent of | "a large amount of drift" |
 | RIDDLE | only with, only if, only when | "It counts only with a date stated." |
 | NEGATED | Sentence opens with No ... is/are/was/were, or with None of | "No row is a measured row." |
@@ -36,6 +36,16 @@ whose subject was the -ing/-ed noun phrase), or, for a non-subordinator opener,
 when the text before the comma holds a common finite verb (is, are, has, needs,
 sits ...). The rule counts words, not parses: a left branch with no comma does
 not fire ("At pilot scale the train draws 14 kW." is missed).
+
+PASSIVE fires only on an agentless passive. The clause tail runs from the end
+of the match to the first ; : . , a comma followed by and, but, or, so, yet,
+which, while or whereas, the next PASSIVE match, or the end of the sentence.
+A "by" in the tail followed by an agent word clears the hit ("caused by an
+improper flap setting", "tested by NASA"). A number after "by" (2030, 10) and
+these non-agent words name no actor, so the hit stands: hand, weight, mass,
+volume, area, default, design, far, then, now, way, contrast, comparison,
+means. Known miss: irregular participles without -ed (built, run, held, made)
+never fire, agented or not; the rule counts words, not parses.
 
 COLON and SEMI share one verb test: a verb-list word counts only when it is
 not directly followed by a comma, semicolon, period or the end of the text and
@@ -84,6 +94,11 @@ RULES = ["FRONTED", "PASSIVE", "POINTER", "RIDDLE", "NEGATED", "CLEFT", "CHAIN",
 
 FRONTED_RE = re.compile(r"^(Under|Given|With|For|In the context of|While|Although)\b")
 PASSIVE_RE = re.compile(r"\b(is|are|was|were|be|been|being) (?!(?:seed|need|speed|feed)\b)\w+ed\b", re.I)
+# PASSIVE clause tail ends at ; : . or a comma before a clause-joining word.
+CLAUSE_END_RE = re.compile(r"[;:.]|,\s*(?:and|but|or|so|yet|which|while|whereas)\b", re.I)
+BY_RE = re.compile(r"\bby\s+([\w'-]+)", re.I)
+BY_NON_AGENT = {"hand", "weight", "mass", "volume", "area", "default", "design", "far", "then",
+                "now", "way", "contrast", "comparison", "means"}
 POINTER_RE = re.compile(r"\b(amount|level|degree|extent) of\b", re.I)
 RIDDLE_RE = re.compile(r"\bonly (with|if|when)\b", re.I)
 NEGATED_RE = re.compile(r"^(No\b.*?\b(is|are|was|were)\b|None of\b)")
@@ -178,8 +193,14 @@ def check_sentence(sentence, prev_words):
     hits = []
     if m := FRONTED_RE.match(head):
         hits.append(("FRONTED", m.group(0)))
-    for m in PASSIVE_RE.finditer(s):
-        hits.append(("PASSIVE", m.group(0)))
+    passives = list(PASSIVE_RE.finditer(s))
+    for i, m in enumerate(passives):
+        end = passives[i + 1].start() if i + 1 < len(passives) else len(s)
+        tail = s[m.end():end]
+        if cut := CLAUSE_END_RE.search(tail):
+            tail = tail[:cut.start()]
+        if not any(agent_word(w) for w in BY_RE.findall(tail)):
+            hits.append(("PASSIVE", m.group(0)))
     for m in POINTER_RE.finditer(s):
         hits.append(("POINTER", m.group(0)))
     for m in RIDDLE_RE.finditer(s):
@@ -202,6 +223,11 @@ def check_sentence(sentence, prev_words):
     if hit := left_branch(head):
         hits.append(("LEFT", hit))
     return hits
+
+
+def agent_word(word):
+    """True when the word after "by" names an actor (not a number or a BY_NON_AGENT word)."""
+    return not (word[0].isdigit() or word.lower() in BY_NON_AGENT)
 
 
 def left_branch(head):
