@@ -25,7 +25,7 @@ Flags:
 | EXTRA | A paragraph whose opener has no outline sentence |
 | MISSING | An outline sentence with no paragraph |
 | NOTSAME | With --identical: a paired opener that is not word for word its cleaned outline sentence |
-| PUNCT | An outline topic sentence (bracket tags and trace comments stripped) holding a colon or semicolon; outline side only |
+| PUNCT | An outline topic sentence (bracket tags, trace comments and APA multi-citation parentheticals stripped) holding a colon or semicolon; outline side only |
 
 Usage:
     python -X utf8 scripts/check_outline_openers.py OUTLINE DOC [DOC ...] [--threshold 0.6]
@@ -53,7 +53,10 @@ CONTROLS = HERE / "controls"
 
 FILE_RE = re.compile(r"^\s*<!--\s*file:\s*(\S+?)\s*-->\s*$")
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
-TAG_RE = re.compile(r"\[[^\[\]]*:[^\[\]]*\]")
+TAG_RE = re.compile(r"\[[^\[\]]*[:;][^\[\]]*\]")
+# APA 7 parenthetical with two or more citations: (Morley, 2023; Quinn, 2026). Its semicolons are not PUNCT.
+_APA = r"[^();]*?,\s*(?:\d{4}[a-z]?|n\.d\.)(?:,\s*pp?\.\s*[\d–-]+)?"
+APA_MULTI_RE = re.compile(rf"\((?:{_APA};\s*)+{_APA}\)")
 WORD_RE = re.compile(r"\w+(?:['’.-]\w+)*")
 SKIP_LINE_RE = re.compile(r"^(#|!\[|\||(Figure|Table|Fig\.)\s+[A-Z0-9]+[.:])")
 ITEM_RE = re.compile(r"^([-*+]|\d+[.)])\s+")
@@ -169,7 +172,7 @@ def check(outline_path, outline_text, doc_path, threshold, identical=False):
     outl = openers(text, first)
     doc = openers(read_text(doc_path))
     rows, matched = align(outl, doc, threshold, identical)
-    rows += [("outline", o[0], "PUNCT", 0.0, o[1], "") for o in outl if re.search(r"[:;]", o[1])]
+    rows += [("outline", o[0], "PUNCT", 0.0, o[1], "") for o in outl if re.search(r"[:;]", APA_MULTI_RE.sub("", o[1]))]
     return rows, matched, len(outl), len(doc)
 
 

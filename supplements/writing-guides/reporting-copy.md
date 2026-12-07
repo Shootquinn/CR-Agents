@@ -38,7 +38,7 @@ Tentative solution. State the candidate answer, or the candidates ranked by the 
 
 A paragraph with two problems or topic sentences is two paragraphs.
 
-One claim per sentence. A topic sentence carries no colon or semicolon. Elsewhere a colon introduces only a list of nouns, and no semicolon joins clauses.
+One claim per sentence. A topic sentence carries no colon or semicolon, except the semicolon between citations in an APA parenthetical. Elsewhere a colon introduces only a list of nouns, and no semicolon joins clauses.
 
 ## Avoid Improper Verb Usage
 

@@ -165,7 +165,7 @@ An automatic coupling device: it joins two or more related complete sentences in
 
 > A beauty is a woman you notice; a charmer is one who notices you.
 
-**Test: if you can replace the semicolon with a period, you're fine. If not, try a comma or a dash.**
+**Test: if you can replace the semicolon with a period, use the period. If not, try a comma.**
 
 Four occasions where it earns its place:
 

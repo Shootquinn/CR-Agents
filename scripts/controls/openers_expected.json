@@ -10,5 +10,6 @@
   "punct_colon_noun_list": {"outline": "openers_punct_colon.md", "doc": "openers_punct_colon.md", "flags": {"PUNCT": 1}},
   "punct_semicolon": {"outline": "openers_punct_semi.md", "doc": "openers_punct_semi.md", "flags": {"PUNCT": 1}},
   "punct_v1_1_0_02": {"outline": "openers_punct_v1.md", "doc": "openers_punct_v1.md", "flags": {"PUNCT": 1}},
-  "punct_zero_tags_and_body": {"outline": "openers_punct_zero.md", "doc": "openers_punct_zero.md", "flags": {}}
+  "punct_zero_tags_and_body": {"outline": "openers_punct_zero.md", "doc": "openers_punct_zero.md", "flags": {}},
+  "punct_semicolon_outside_apa_citation": {"outline": "openers_punct_cite_bad.md", "doc": "openers_punct_cite_bad.md", "flags": {"PUNCT": 1}}
 }
