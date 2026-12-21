@@ -45,6 +45,7 @@ SECTION-LEVEL TESTS
 REQUIRED:
 - Thesis statement in the test plan. This can be provided by the user or synthesized by you from a preponderance of the requirements. Its factual claims carry in-text citations to their sources. 
 - A test for every prose deliverable that a plain-order report exists for its final text and that the last writing persona fixed every FLAG row or wrote a kept-with-reason note. A FLAG is a candidate and does not FAIL the test. The test checks disposition, so a count above zero passes.
+- A suite for a reader-facing report carries one STE test group (dictionary words, sentence length, noun clusters), run by `scripts/check_ste.py --project PATH`. Each flagged row is fixed, or squawked when it is a word (`supplements/writing-guides/ste.md`).
 
 For each test, specify:
 - What is being tested
@@ -127,7 +128,7 @@ After the document passes its test suite, a dedicated editing pass can improve p
 
 The revision pass operates under strict constraints:
 - **Cut first.** Add a word only to save the reader a second read (a dropped verb, a pronoun with no antecedent, a figure without its noun). AI puffery rarely helps a sentence.
-- **Preserve all technical meaning.** Technical terms and precise jargon survive. Decorative language and performative candor/epistemics do not.
+- **Preserve all technical meaning.** Technical nouns and technical verbs (`supplements/writing-guides/ste.md`) survive. Decorative language and performative candor/epistemics do not.
 - **Test suite remains the contract.** Edits cannot introduce new test failures. Run the suite again after revision.
 
 This pass runs after content is frozen, so there is no risk of scope creep. A reviewer familiar with the domain (not just consistency checking, but evaluating whether a cognizant reader can follow the technical design intent) should verify that edits did not break the document's communication architecture.
@@ -138,7 +139,7 @@ Do a review/editing pass on the document. Using an analogy to Agile software dev
 
 The revision/editing pass should operate under strict constraints:
 - **Cut first.** Add a word only to save the reader a second read (a dropped verb, a pronoun with no antecedent, a figure without its noun). AI puffery rarely helps a sentence.
-- **Preserve all technical meaning.** Technical terms and precise jargon survive. Decorative language and performative candor/epistemics do not.
+- **Preserve all technical meaning.** Technical nouns and technical verbs (`supplements/writing-guides/ste.md`) survive. Decorative language and performative candor/epistemics do not.
 - **Test suite remains the contract.** Edits cannot introduce new test failures. Run the suite again after revision.
 
 This pass runs after content is frozen, so no scope creep. After editing the copy and running the tests, imagine you are a reviewer familiar with the domain (not just consistency checking, but evaluating whether a cognizant reader can follow the technical design intent) and verify that edits did not break the document's communication architecture.

@@ -1,0 +1,15 @@
+{
+ "_synthetic": "SYNTHETIC FIXTURE project list for scripts/check_ste.py controls. Not ASD-STE100 data.",
+ "entries": [
+  {
+   "word": "hatch",
+   "pos": "n",
+   "approved": true,
+   "source": "project",
+   "squawked_by": "The Engineer",
+   "manager_concurred": "fixture",
+   "reason": "Part name; no approved word names it.",
+   "gloss": "An access door in the test cover"
+  }
+ ]
+}

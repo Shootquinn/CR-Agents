@@ -1,0 +1,111 @@
+{
+  "ste_zero.md": {
+    "flags": {}
+  },
+  "ste_notapproved.md": {
+    "flags": {
+      "NOTAPPROVED": 1
+    }
+  },
+  "ste_notapproved_noun.md": {
+    "flags": {
+      "UNLISTED": 1
+    }
+  },
+  "ste_unlisted.md": {
+    "flags": {
+      "UNLISTED": 1
+    }
+  },
+  "ste_project_zero.md": {
+    "flags": {}
+  },
+  "ste_project_off.md": {
+    "flags": {
+      "UNLISTED": 1
+    },
+    "project": "ste_no_such_project.json"
+  },
+  "ste_pos.md": {
+    "flags": {
+      "POS": 1
+    }
+  },
+  "ste_pos_noun.md": {
+    "flags": {
+      "POS": 1
+    }
+  },
+  "ste_ing.md": {
+    "flags": {
+      "ING": 1
+    }
+  },
+  "ste_contraction.md": {
+    "flags": {
+      "CONTRACTION": 1
+    }
+  },
+  "ste_cluster.md": {
+    "flags": {
+      "CLUSTER": 1
+    }
+  },
+  "ste_cluster_list_zero.md": {
+    "flags": {}
+  },
+  "ste_phrase.md": {
+    "flags": {
+      "NOTAPPROVED": 1
+    }
+  },
+  "ste_phrase_zero.md": {
+    "flags": {}
+  },
+  "ste_semicolon.md": {
+    "flags": {
+      "SEMICOLON": 1
+    }
+  },
+  "ste_semicolon_apa_zero.md": {
+    "flags": {}
+  },
+  "ste_length.md": {
+    "flags": {
+      "LENGTH": 1
+    }
+  },
+  "ste_length_proc.md": {
+    "flags": {
+      "LENGTH": 1
+    }
+  },
+  "ste_length_paren_zero.md": {
+    "flags": {}
+  },
+  "ste_paragraph.md": {
+    "flags": {
+      "PARAGRAPH": 1
+    }
+  },
+  "ste_paraphrase.md": {
+    "flags": {}
+  },
+  "ste_quote_zero.md": {
+    "flags": {}
+  },
+  "ste_quote_split_zero.md": {
+    "flags": {}
+  },
+  "ste_locked.md": {
+    "flags": {},
+    "locked": {
+      "NOTAPPROVED": 1,
+      "UNLISTED": 1,
+      "ING": 1
+    }
+  },
+  "ste_missing_list": {
+    "missing_list": "ste_no_such_wordlist.json"
+  }
+}

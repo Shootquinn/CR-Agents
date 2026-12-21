@@ -111,11 +111,15 @@ Every step produces reviewable documents on disk. The accumulator preserves pers
 | `supplements/writing-guides/style-reference.md` | Punctuation, quoting, abbreviations, usage glossary. Lookup only, loaded on demand. |
 | `supplements/writing-guides/structure.md` | Document architecture — arc, openings, resolutions, information order. |
 | `supplements/writing-guides/reporting-copy.md` | Ordering rules for engineering reporting copy. Loaded into Engineer spawns that produce prose. |
+| `supplements/writing-guides/ste.md` | Simplified Technical English rules, paraphrased from ASD-STE100. Loaded into Engineer, Writer and Editor spawns. |
+| `supplements/ste/ste_dictionary.json` | ASD-STE100 Issue 9 dictionary words, generated locally by `scripts/ste_extract.py`, not in the repo. Project words live in the project's own `ste_project.json`, in the project directory. |
 | `templates/gameplan.md` | Blank gameplan. Objectives, steps, progress log, design notes. |
 | `templates/accumulator.md` | Blank accumulator. Per-persona contribution history. |
 | `templates/work_order_drafter.md` | Prompt for drafting work orders in web chat before handing to Claude Code. |
 | `claude-docx-bundle/` | Document production toolkit. docx and pdf creation and validation. |
 | `claude-docx-bundle/docx_style.md` | Formatting rules. Default: Times New Roman 12pt, Unleashed heading hierarchy. |
+
+Simplified Technical English: ASD-STE100 is a trademark of ASD (an EU registered trademark), and the specification is ASD copyright. The dictionary dataset is left out of this repo to respect ASD's CC BY-NC-ND 4.0 licence. Download the official PDF from https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf to the repo root, then generate the dictionary with `python scripts/ste_extract.py --pdf ASD-STE100_ISSUE9.pdf --out supplements/ste/ste_dictionary.json`. The extractor follows a pattern from [AminBlg/SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) `tools/ste-dictionary` (MIT).
 
 ---
 

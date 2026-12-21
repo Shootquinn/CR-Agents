@@ -9,8 +9,14 @@ scripts/*
 !scripts/check_plain_order.py
 !scripts/lockspans.py
 !scripts/check_outline_openers.py
+!scripts/check_ste.py
+!scripts/ste_extract.py
 !scripts/controls/
 scripts/controls/*
 !scripts/controls/plain_*
 !scripts/controls/lockspans_*
 !scripts/controls/openers_*
+!scripts/controls/ste_*
+# ASD-STE100 specification PDF and the dictionary generated from it: ASD copyright, local only.
+ASD-STE100*.pdf
+supplements/ste/ste_dictionary*.json

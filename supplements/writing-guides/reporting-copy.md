@@ -6,7 +6,7 @@ How to order a technical finding so it survives being read. Derived from Joshua 
 
 Applies to engineering reporting copy — test results, build reports, analysis writeups, and the first draft of any section carrying technical claims.
 
-This governs **order, not voice**. Terse, declarative and jargon-loaded is correct and stays correct. Nothing here asks for warmth, sentence variety, contractions, or a wider audience. That is the composition pass, it happens later, and someone else does it. Every rule below makes the copy shorter and more specific.
+This governs **order, not voice**. Terse, declarative and in STE words, with occasional domain words (`ste.md`), is correct and stays correct. Nothing here asks for warmth, sentence variety, contractions, or a wider audience. That is the composition pass, it happens later, and someone else does it. Every rule below makes the copy shorter and more specific.
 
 ## Lead with what was learned
 

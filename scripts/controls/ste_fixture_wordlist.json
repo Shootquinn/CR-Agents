@@ -1,0 +1,834 @@
+{
+ "_synthetic": "SYNTHETIC FIXTURE for scripts/check_ste.py controls. Invented words and approvals; not ASD-STE100 data. Never read as the dictionary.",
+ "entries": [
+  {
+   "word": "a",
+   "pos": "art",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "an",
+   "pos": "art",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "the",
+   "pos": "art",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "of",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "in",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "on",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "to",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "for",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "with",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "from",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "at",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "by",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "after",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "before",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "during",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "into",
+   "pos": "prep",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "and",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "but",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "or",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "if",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "when",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "because",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "that",
+   "pos": "conj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "it",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "this",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "they",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "you",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "we",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "these",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "which",
+   "pos": "pron",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "pump",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "valve",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "engineer",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "report",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "test",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "result",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "data",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "water",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "flow",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "pressure",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "unit",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "system",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "sensor",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "cover",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "line",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "team",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "step",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "word",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "sentence",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "list",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "time",
+   "pos": "n",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "be",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "is",
+    "are",
+    "was",
+    "were"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "have",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "has",
+    "had"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "do",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "does",
+    "did",
+    "done"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "can",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "could"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "must",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "will",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "open",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "opens",
+    "opened",
+    "opened"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "close",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "closes",
+    "closed",
+    "closed"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "measure",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "measures",
+    "measured",
+    "measured"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "record",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "records",
+    "recorded",
+    "recorded"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "start",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "starts",
+    "started",
+    "started"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "stop",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "stops",
+    "stopped",
+    "stopped"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "use",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "uses",
+    "used",
+    "used"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "examine",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "examines",
+    "examined",
+    "examined"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "increase",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "increases",
+    "increased",
+    "increased"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "show",
+   "pos": "v",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "shows",
+    "showed",
+    "shown"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "high",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "higher",
+    "highest"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "low",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [
+    "lower",
+    "lowest"
+   ],
+   "gloss": ""
+  },
+  {
+   "word": "clean",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "correct",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "new",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "all",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "same",
+   "pos": "adj",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "not",
+   "pos": "adv",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "also",
+   "pos": "adv",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "then",
+   "pos": "adv",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "again",
+   "pos": "adv",
+   "approved": true,
+   "alternatives": [],
+   "source": "fixture",
+   "forms": [],
+   "gloss": ""
+  },
+  {
+   "word": "frobulate",
+   "pos": "v",
+   "approved": false,
+   "gloss": "",
+   "alternatives": [
+    "use"
+   ],
+   "source": "fixture"
+  },
+  {
+   "word": "glimber",
+   "pos": "v",
+   "approved": false,
+   "gloss": "",
+   "alternatives": [
+    "start"
+   ],
+   "source": "fixture"
+  },
+  {
+   "word": "snorfle",
+   "pos": "v",
+   "approved": false,
+   "gloss": "",
+   "alternatives": [
+    "examine"
+   ],
+   "source": "fixture"
+  },
+  {
+   "word": "glorp",
+   "pos": "n",
+   "approved": true,
+   "gloss": "",
+   "alternatives": [],
+   "source": "fixture",
+   "forms": []
+  },
+  {
+   "word": "in plonk",
+   "pos": "prep",
+   "approved": true,
+   "gloss": "",
+   "alternatives": [],
+   "source": "fixture",
+   "forms": []
+  },
+  {
+   "word": "blue-flink",
+   "pos": "adj",
+   "approved": true,
+   "gloss": "",
+   "alternatives": [],
+   "source": "fixture",
+   "forms": []
+  },
+  {
+   "word": "glim up",
+   "pos": "v",
+   "approved": false,
+   "gloss": "",
+   "alternatives": [
+    "zap"
+   ],
+   "source": "fixture"
+  }
+ ]
+}
