@@ -15,7 +15,7 @@ Late 2026 models suffer from severe alignment-induced token inflation, "throat-c
 - The Engineer writes the reporting copy: stoic, concise, declarative, every claim with its source. "Just the facts, ma'am." This is our mantra.
 - The Writer adds elegance only where the structure and style objectives need it. He never writes a trick sentence.
 - The Editor subtracts for the most part, and he never adds a trick sentence either.
-- A trick sentence is built to sound clever, weighed or final, and it carries less fact than its plain version would. The examples below come from a technician's case study. Each one shows the trick it plays, then the plain version.
+- A trick sentence is built to sound clever, weighed or final, and it carries less fact than its plain version would. Examples 1 to 8 come from a technician's case study. Example 9 comes from a report outline. Each one shows the trick it plays, then the plain version.
 
 1. Bad: "The car knew. The owner was told everything but." (headline epigram; withheld subject)
    Should be: "Vehicle reported that the charge limit was reduced, but service mode listed the specific battery failure that generally requires a full replacement."
@@ -33,6 +33,8 @@ Late 2026 models suffer from severe alignment-induced token inflation, "throat-c
    Should be: "Customers prefer direct, data-driven fault messages."
 8. Bad: "Yes, then no, then an apology, then yes" (rhythm-gimmick heading)
    Should be: "Inconsistent technician and customer-service feedback contributed to the negative experience in this case."
+9. Bad: "The back cap holds the gearbox." (relation verb; location withheld)
+   Should be: "The gearbox is contained within the back cap."
 
 ## Files to read when a new session starts, or after compaction (in order).
 
